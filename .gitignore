@@ -4,7 +4,8 @@
 /CLAUDE.md
 
 # Local AI/agent tool state and generated files
-.ai/
+.ai/*
+!.ai/standards/
 .claude/
 .cursor/
 .windsurf/

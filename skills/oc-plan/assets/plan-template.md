@@ -1,26 +1,31 @@
 # Plan: <verb-led outcome>
 
-## Goal
+## Outcome
 
-<one or two sentences>
+<User-visible or operational result.>
 
-## Done means
+## Scope
 
-- <command or observable check>
+- In: <bounded work>
+- Out: <explicit exclusions>
 
-## Tasks
+## Decisions
 
-### 1. <group goal>
+- <settled choice>: <reason>
 
-Files: <paths>
-Depends on: none | <group numbers>
+## Evidence
 
-- [ ] <small verifiable task>
+- `<path:line>`: <fact that shapes the plan>
+- `hypothesis`: <what you assume>; check: <the check that settles it>
 
-## Notes
+## Steps
 
-<optional: limits, decisions, risks, evidence as path:line, WHEN/THEN scenarios>
+- [ ] <small verifiable step>
 
-## Deviations
+## Checks
 
-<written by the executor; empty in a new plan>
+- <required behavior>: <command or observation> → <pass condition>; report: <what the executor shows, or human review>
+
+## Risks and open questions
+
+- <real risk, rollback condition, or unresolved decision>
