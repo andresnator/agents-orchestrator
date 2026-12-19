@@ -7,7 +7,7 @@ license: MIT
 
 # Ask
 
-Only the user starts this skill, for example `/ask` or `/ask my tests fail only in CI`.
+Only the user starts this skill, for example `/oc-ask` or `/oc-ask my tests fail only in CI`.
 
 ## Intent
 
@@ -25,13 +25,13 @@ Only the user starts this skill, for example `/ask` or `/ask my tests fail only 
      - *What it does*: one or two plain sentences.
      - *When to use it*: the situation, in the user's words rather than the skill's vocabulary.
      - *What it leaves*: the file it writes, with its path pattern, or only a reply in the chat.
-     - *Example*: one realistic request written as the exact command. The command is the skill name without the `oc-` prefix, for example `/plan`. The one exception is `/oc-review`, because `/review` is a command of OpenCode.
+     - *Example*: one realistic request written as the exact command. The command is the skill name, for example `/oc-plan`. The one exception is `/oc-review`, because `/review` is a command of OpenCode.
    - **Route:** restate the situation in one line. Then name the skill that fits (at most three, in order when they chain), why it fits, the closest alternative and why it fits less, and the exact command to type. When no skill fits, say so and suggest asking without one.
 
 ## Plain Explanations
 
 Write for someone meeting these skills for the first time. Name the problem a skill solves before its name or mechanics. Use short sentences and everyday words, and define an unavoidable term in passing. Keep any limit that changes the choice, such as "drafts only; does not publish". Leave internal machinery (frontmatter) out unless the user asks for it.
 
-End with one line, only when step 1 found the skill behind it: `/wait-what <skill or point>` re-explains anything that is still unclear. Otherwise, offer to re-explain any skill in simpler words.
+End with one line, only when step 1 found the skill behind it: `/oc-wait-what <skill or point>` re-explains anything that is still unclear. Otherwise, offer to re-explain any skill in simpler words.
 
 A skill added on disk appears only after `make install` and a new OpenCode session; say so when the user expects one that is missing.

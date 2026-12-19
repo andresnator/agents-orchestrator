@@ -331,6 +331,7 @@ These are the checks that support this revision. "Documentation" means the local
 | A linked command file in the global `commands/` folder shows in the TUI list and runs | Tested, 2026-12-19, with `opencode --standalone` |
 | `/review` is a built-in command of the TUI. `/ask`, `/teach`, `/brainstorm`, `/plan`, `/learn`, `/lite`, `/show-me` and `/wait-what` are not | Tested, 2026-12-19 |
 | With one MCP server connected, `build` has the tool `execute` and the deny-all agent has only `glob`, `grep`, `read`, `skill` | Tested, 2026-12-19, with a test server, not with Engram |
+| After the rebuild, each command got the `oc-` prefix of its skill (`/oc-learn`, `/oc-lite`, and so on), so the user can tell the harness commands from the OpenCode commands. This document keeps the first names | Author decision, 2026-12-19 |
 | `general` cannot start subagents; a subagent with no model uses the parent model | Documentation |
 | A new file that matches the glob loads on the next configuration change; a changed file updates with no restart | Documentation |
 | The last permission entry that matches wins; each agent has a default `read *.env` with the effect `ask` | Documentation |
