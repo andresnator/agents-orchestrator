@@ -5,8 +5,9 @@ import { existsSync, lstatSync, mkdirSync, mkdtempSync, readdirSync, readlinkSyn
 import { tmpdir } from "node:os";
 import { isAbsolute, join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname.replace(/\/$/, "");
+const root = fileURLToPath(new URL("..", import.meta.url)).replace(/\/$/, "");
 const script = join(root, "make-scripts/install.sh");
 
 function setup() {
@@ -115,4 +116,20 @@ test("shouldRejectAnUnknownAction", () => {
   const { dest, run } = setup();
   assert.equal(run("explode").status, 2);
   assert.equal(existsSync(dest), false);
+});
+
+test("shouldReportAndRemoveAnOwnLinkThatTheHarnessDoesNotInstallNow", () => {
+  const { dest, run } = setup();
+  run("install");
+  const old = join(dest, "commands/gone.md");
+  symlinkSync(join(root, "commands/gone.md"), old);
+  const foreign = join(dest, "commands/other.md");
+  symlinkSync("/nonexistent/other.md", foreign);
+  const check = run("check");
+  assert.equal(check.status, 1);
+  assert.match(check.stdout, /^stale: .*commands\/gone\.md$/m);
+  assert.equal(run("install").status, 0);
+  assert.throws(() => lstatSync(old));
+  assert.ok(lstatSync(foreign).isSymbolicLink());
+  assert.equal(run("check").status, 0);
 });

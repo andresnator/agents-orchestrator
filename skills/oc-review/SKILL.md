@@ -18,7 +18,7 @@ Example: `/oc-review` for the uncommitted changes, or `/oc-review the last two c
 ## Scope
 
 - The caller names the scope: a diff file, a plan, a base commit or a set of commits.
-- With no scope, in the main session, review the uncommitted changes against `HEAD`.
+- With no scope, in the main session, review the output of `git diff HEAD` and each untracked file that `git status --short` lists. If both are empty, say that there is no change to review.
 - A `review` subagent has no shell. It reads the diff file and the paths that its prompt names. It lists each part of the diff that it did not read after `Not checked:`.
 
 ## Method

@@ -19,7 +19,7 @@ A harness for OpenCode 2: skills, commands, and the rules of a repository delive
    ```
 
 3. Start OpenCode again.
-4. Run `make check`. It reports each link that is missing or broken.
+4. Run `make check`. It reports each link that is missing, broken or stale. A stale link points to a file that this repository does not have now; `make install` removes it.
 
 `make install` stops and changes nothing when a path exists that is not a link into this repository. Run it again after `git pull` adds a skill or a command.
 
@@ -49,7 +49,7 @@ A new rule file loads only after a configuration change. Start OpenCode again af
 
 ## Subagents and models
 
-`/lite` and `/brainstorm` start the subagents `review` and `lens`. They can read, search and load a skill. They have no edit tool and no shell, and they cannot read `.env` files. These are permission entries of OpenCode, not a sandbox.
+`/lite` and `/brainstorm` start the subagents `review` and `lens`. They can read, search and load a skill. They have no edit tool and no shell, and the `read` tool refuses `.env` files. The `grep` tool can still print lines of a `.env` file when a search names that file. These are permission entries of OpenCode, not a sandbox.
 
 A subagent with no model in `opencode.json` uses the model of the main session. One brainstorm starts four to seven `lens` subagents, so give `lens` a low-cost model.
 

@@ -3,11 +3,13 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
-const root = new URL("..", import.meta.url).pathname;
+const root = fileURLToPath(new URL("..", import.meta.url));
 const USER_ONLY = ["oc-ask", "oc-learn", "oc-teach", "oc-lite", "oc-brainstorm", "oc-show-me", "oc-wait-what"];
 const ALLOWED_ACTIONS = ["read", "glob", "grep", "skill"];
 
+const markdown = (dir) => list(dir).filter((name) => name.endsWith(".md"));
 const list = (dir) => (existsSync(join(root, dir)) ? readdirSync(join(root, dir)).sort() : []);
 const read = (path) => readFileSync(join(root, path), "utf8");
 
@@ -47,7 +49,7 @@ for (const name of skills) {
   });
 }
 
-for (const file of list("commands")) {
+for (const file of markdown("commands")) {
   test(`command ${file} names a skill that exists`, () => {
     const { front, body } = parts(read(`commands/${file}`));
     assert.ok(field(front, "description"), "description");
@@ -57,7 +59,7 @@ for (const file of list("commands")) {
   });
 }
 
-for (const file of list("agents")) {
+for (const file of markdown("agents")) {
   test(`agent ${file} is a read-only subagent with no body and no model`, () => {
     const { front, body } = parts(read(`agents/${file}`));
     assert.equal(field(front, "mode"), "subagent");
