@@ -1,161 +1,54 @@
-# Agents Orchestrator
+# agents-orchestrator
 
-Agents Orchestrator gives reusable OpenCode agents, commands, skills, and plugins. It has three agents:
+A harness for OpenCode 2: skills, commands, and the rules of a repository delivered to each agent. It is for one user, and it was tested on OpenCode 2.6.1.
 
-| Agent | Mode | Role |
-|---|---|---|
-| `orchestraitor` | primary | Routes, plans, coordinates, and owns Git in the main working tree |
-| `worker` | all | Implements one self-contained brief. It can edit files and run checks. The factory also starts it directly |
-| `scout` | subagent | Read-only. It explores, verifies, and judges |
+## Install
 
-You talk only to `orchestraitor`. It loads `oc-*` skills and delegates one level deep. If `worker` or `scout` is not available, it uses the built-in `general` subagent. Skills and agent bodies use the [IDSD format](CONTRIBUTING.md#idsd-format).
+1. Run `make install`. It links each skill and each command into `~/.config/opencode/` (or `$XDG_CONFIG_HOME/opencode/`). It writes no configuration file.
+2. Paste the fragment that it prints into your global `opencode.json`:
 
-## Quick path
+   ```jsonc
+   {
+     "instructions": [".ai/standards/*.md"],
+     "agents": {
+       "lens":    { "model": "<provider>/<cheap model>" },
+       "review":  { "model": "<provider>/<strong model>" },
+       "general": { "model": "<provider>/<mid model>" }
+     }
+   }
+   ```
 
-Install all components globally:
+3. Start OpenCode again.
+4. Run `make check`. It reports each link that is missing or broken.
 
-```bash
-installers/opencode.sh install
-```
+`make install` stops and changes nothing when a path exists that is not a link into this repository. Run it again after `git pull` adds a skill or a command.
 
-After the install, restart OpenCode. `--reload` does not reload plugin code.
+`make uninstall` removes each link that points into this repository, and nothing else.
 
-## Daily flow
+## Commands
 
-1. Ask for a plan, for example `plan: add retry to the export job`. `orchestraitor` saves it to `.ai/plans/<slug>.md` and stops.
-2. Say `ejecuta el plan .ai/plans/<slug>.md`. `oc-build` does all tasks without stops and ticks each task in the plan.
-3. Read the report: done, failed, assumptions, and deviations. To resume, give the same trigger again.
+| Command | Skill | Use it to |
+| --- | --- | --- |
+| `/ask [situation]` | `oc-ask` | See what each skill does, or get a recommendation for a situation |
+| `/teach <mission>` | `oc-teach` | Learn one topic with lessons, practice and learning records in `.ai/learning/<topic>/` |
+| `/plan <change>` | `oc-plan` | Get a short plan with steps and checks in `.ai/plans/` |
+| `/show-me [point]` | `oc-show-me` | See the current topic as a small inline visual |
+| `/wait-what [point]` | `oc-wait-what` | Get a confusing answer explained again in plain language |
 
-For several independent tasks at the same time, use `/factory`. See [Software factory](#software-factory).
+## Rules of a repository
 
-### Optional: quiet Mini interface
+The `instructions` entry makes OpenCode deliver each file of `.ai/standards/` of the open repository to each agent. The format of a rule file is in [CONTRIBUTING.md](CONTRIBUTING.md). This repository uses the folder for its own rules.
 
-Run this setup step after installation. It requires Python 3 and OpenCode 2 with `opencode mini`.
+A new rule file loads only after a configuration change. Start OpenCode again after you add one.
 
-```bash
-make mini
-opencode mini
-```
+## Things to know
 
-`make mini` sets `mini.thinking` and `mini.shell_output` to `hide`, and `mini.tools` to `show`, in the global `cli.json`.
-It hides reasoning and raw shell output, and shows tool calls and the preceding assistant text, in Mini.
-It does not collapse items in the full-screen TUI or change the interface of an active session.
-Continue an existing session with `opencode mini --session <session-id>`.
+- **The links point into this clone.** A broken skill file in the working tree is a broken skill in each repository. Work on a branch in a second clone, or run `make uninstall` first.
+- **Engram.** `engram setup opencode` writes an `enabled` member that OpenCode 2 refuses. After the setup, remove that member from the `engram` entry of `opencode.json`. Make a copy of the file first.
+- **The old harness.** The Git tag `pre-rebuild` has the content before the rebuild: `git checkout pre-rebuild`.
 
-The command keeps other settings, comments, permissions, symlinks, and file modes.
-It saves the previous file as `cli.json.bak` before a change.
-If a setting has another value, use `make mini FORCE=1` to replace it.
+## Development
 
-Run `make mini-remove` to remove the three settings that `make mini` set.
-This restores the OpenCode defaults, not previous custom values.
-The normal install and uninstall do not change these optional settings.
+`make test` runs the shell syntax check and the unit tests. `make help` lists the targets. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [design](docs/designs/opencode-harness-rebuild.md).
 
-The default directory is `$XDG_CONFIG_HOME/opencode`, or `~/.config/opencode` when that variable is not set.
-Use `OPENCODE_DIR=/path/to/opencode` for an alternate global directory or a scratch test, not project-local settings.
-An `OPENCODE_CLI_CONFIG_CONTENT` value can override the file settings.
-
-Only the visual display changes. Hidden activity still uses tools and model tokens.
-Check permission prompts, questions, errors, and final responses in your Mini session before regular use.
-See the [OpenCode Mini settings](https://opencode.ai/docs/cli/config#mini).
-
-## Repository shape
-
-| Path | Ownership |
-|---|---|
-| `agents/` | The three OpenCode agents: `orchestraitor`, `worker`, and `scout` |
-| `commands/` | Fused OpenCode commands |
-| `skills/<skill>/` | All skill bodies, one `SKILL.md` each. Never copy a body or add symlinks |
-| `tui-plugins/` | Repository-specific TUI plugins |
-| `external-plugins/` | Pinned standalone plugin descriptors |
-| `standards/` | Code conventions, writing conventions (ASD-STE100), and glossary. For this repository only; not installed |
-| `installers/` | Discovery, installation, sync, and uninstall |
-| `docs/` | Unique operational guides |
-
-An installation is a sync. All components install together; `--status` filters skills by lifecycle state.
-
-```bash
-installers/opencode.sh install --status done,testing
-installers/opencode.sh install --project
-installers/opencode.sh status
-```
-
-## Catalog
-
-### Entry points
-
-| Entry | Result |
-|---|---|
-| Ask `orchestraitor` for a change | Verified, uncommitted diff |
-| Ask for a light or deep plan | Plan in `.ai/plans/<slug>.md`. The work stops after the plan |
-| Ask to explore an idea | Wayfinder discovery in `.ai/discoveries/<slug>.md`. Say `convert this discovery into a plan` to get a plan |
-| `ejecuta el plan <path>` | Runs the plan with `oc-build`. To resume, give the same trigger again: ticked tasks are skipped |
-| `/factory` | Runs independent tasks at the same time, each in its own worktree. See [Software factory](#software-factory) |
-| `/arch map\|review\|ideate\|boundary` | Architecture docs, risks, ADR, or service boundary map. Dependency focus gives an inventory only and never runs dependency audit commands |
-| `/review [solo\|dual\|defend] [fix] [target]` | `solo` (default) uses one judge. `dual` uses two judges in parallel. Add `fix` to repair critical and warning findings. `defend` is a read-only design defense |
-| `/doc` | Routes to the most specific documentation skill |
-| `/grill [me\|docs\|plan] [topic]` | Focused interview to stress-test an idea |
-| `/ask-me` | Recommends `oc-*` skills for a use case |
-| `/retro [focus or session]` | Retrospective on a session: ranked changes to skills, agents, commands, or checks, saved in `.ai/retro/` |
-| `/wait-what [fragment]` | Explains the fragment or the last response in chat, with only supported context. Preserves facts, uncertainty, vocabulary, and the user's language |
-| `/models-profiles` (TUI plugin) | Assigns agent models and variants |
-
-Changes stay in the working tree by default. `orchestraitor` commits only when the request or the plan line `Delivery: commits` asks for it. The `oc-commits` skill owns the commit rules. For the routes, see [`agents/orchestraitor.md`](agents/orchestraitor.md).
-
-### How the flow behaves
-
-The rule is "assume, note, continue". When data is missing, the agent selects the most reasonable option and continues. It reports each assumption at the end. A plan is a living guide: `oc-build` can correct it and records each change in `## Deviations`.
-
-The agent asks you only before an action that is irreversible or visible to other people:
-
-- Push, open a PR, or merge into your branch.
-- Delete user data or untracked work.
-- Run a migration on real data.
-- Rewrite history.
-
-### Software factory
-
-`oc-factory` runs each task in its own worktree on the branch `factory/<id>`. It returns at once and does not wait. The state is in `.ai/factory/`. A question from one task does not stop the other tasks.
-
-| You say | Result |
-|---|---|
-| `/factory add the CSV export; fix the login timeout` | Adds one brief for each task, starts the tasks, and gives you the ids |
-| `/factory status` | Shows each task: `queued`, `running`, `done`, `needs-input`, `failed`, `merged`, or `conflict` |
-| `/factory answer <id> <text>` | Answers a `needs-input` task and starts it again |
-| `/factory merge <id>` | Merges a `done` task into your branch. A conflict aborts the merge |
-| `/factory drop <id>` | Stops the task and removes its worktree, branch, and state |
-
-A merge occurs only when you ask, or when you say `automerge`. See the [Software factory guide](docs/factory.md) for task states, files, and the script.
-
-### Skills by purpose
-
-| Purpose | Skills |
-|---|---|
-| Execution | `oc-build`, `oc-commits`, `oc-factory` |
-| Planning | `oc-plan`, `oc-grill` |
-| Review | `oc-review` |
-| Architecture | `oc-arch`, `oc-adr` |
-| Code quality | `oc-conventions`, `oc-domain`, `oc-refactor` |
-| Documentation | `oc-prd`, `oc-rfc`, `oc-issue`, `oc-jira`, `oc-usm`, `oc-slides`, `oc-summarize`, `oc-whisper`, `oc-doc-design` |
-| Context transfer | `oc-handoff` |
-| File-based courses | `oc-teach` |
-| PR bodies | `oc-pr` |
-| Output and meta | `oc-refine-output`, `oc-prompt`, `oc-skill-creator`, `oc-absorb`, `oc-retro` |
-
-The npm plugin `opencode-skill-registry` writes `.ai/atl/skill-registry.md` at each OpenCode start.
-
-## Validate
-
-Run `make install` to install the harness. Add options with `ARGS`, for example `make install ARGS=--dry-run`. Run `make hooks` one time to install the pre-push hook. Run `make test` to do the lint and the unit tests.
-
-Run `make mcp` to add the Context7 and Engram MCP servers to the global OpenCode config, and `make mcp-remove` to remove them. Use `make mcp-context7` or `make mcp-engram` for one server. The entries go to `mcp.servers` if that object exists (OpenCode 2.x), else to `mcp`. `make mcp-engram` runs [`engram setup opencode`](https://github.com/Gentleman-Programming/engram/blob/main/docs/AGENT-SETUP.md#opencode), so install `engram` first. To send a Context7 API key, set `CONTEXT7_API_KEY` before `make mcp-context7`; the config gets `{env:CONTEXT7_API_KEY}`, not the key. The targets do not replace an entry that you set; use `FORCE=1` to replace it. Run `make help` for all targets.
-
-## Documentation
-
-| Guide | Purpose |
-|---|---|
-| [Agent models](docs/agent-models.md) | Assign provider models and variants to `orchestraitor`, `worker`, and `scout` |
-| [Software factory](docs/factory.md) | Run independent tasks in parallel worktrees: commands, task states, files, and troubleshooting |
-| [Orchestration permissions](docs/orchestration-permissions.md) | Write permission blocks for the three agents and `general` |
-| [Hot reload](docs/hot-reload.md) | Apply supported configuration changes live |
-| [LM Studio](docs/lm-studio.md) | Connect OpenCode to LAN-hosted models |
-| [OpenCode database growth](docs/opencode-db-growth.md) | Inspect and prune local session data |
+Third-party sources are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
