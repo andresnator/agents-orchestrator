@@ -40,6 +40,23 @@ link_state() {
   if [ -e "$dest" ]; then printf 'foreign'; else printf 'absent'; fi
 }
 
+# Print each link into this repository that the harness does not install now.
+stale() {
+  local dir dest want
+  want="$(expected | cut -f2)"
+  for dir in skills agents commands; do
+    [ -d "$dest_root/$dir" ] || continue
+    for dest in "$dest_root/$dir"/*; do
+      [ -L "$dest" ] || continue
+      case "$(readlink "$dest")" in
+        "$repo"/*) ;;
+        *) continue ;;
+      esac
+      grep -Fxq -- "$dest" <<<"$want" || printf '%s\n' "$dest"
+    done
+  done
+}
+
 print_fragment() {
   cat <<'FRAGMENT'
 
@@ -74,6 +91,10 @@ do_install() {
     ln -s "$src" "$dest"
     echo "linked $dest"
   done < <(expected)
+  while IFS= read -r dest; do
+    rm "$dest"
+    echo "removed $dest"
+  done < <(stale)
   print_fragment
 }
 
@@ -101,6 +122,10 @@ do_check() {
       *) echo "$state: $dest"; failed=1 ;;
     esac
   done < <(expected)
+  while IFS= read -r dest; do
+    echo "stale: $dest"
+    failed=1
+  done < <(stale)
   [ "$failed" -eq 0 ] && echo "all links are correct"
   return "$failed"
 }
