@@ -7,7 +7,7 @@ license: MIT
 
 # Show Me
 
-Example: `/show-me how a save reaches the cache`.
+Example: `/oc-show-me how a save reaches the cache`.
 
 ## Intent
 

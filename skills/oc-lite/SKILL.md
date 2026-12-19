@@ -1,13 +1,13 @@
 ---
 name: oc-lite
-description: "Take a small change from an idea to a reviewed diff in six phases: critique, checklist, plan review, execution, diff review, resolution. Use when the user gives /lite with a change that touches two or more files."
+description: "Take a small change from an idea to a reviewed diff in six phases: critique, checklist, plan review, execution, diff review, resolution. Use when the user gives /oc-lite with a change that touches two or more files."
 disable-model-invocation: true
 license: MIT
 ---
 
 # Lite Change Flow
 
-Only the user starts this skill, for example `/lite add a --since flag to the usage report`. The author of a plan reads it with the whole conversation in mind and misses its gaps, so a reader with no conversation checks the plan before any code changes, and another checks the diff after.
+Only the user starts this skill, for example `/oc-lite add a --since flag to the usage report`. The author of a plan reads it with the whole conversation in mind and misses its gaps, so a reader with no conversation checks the plan before any code changes, and another checks the diff after.
 
 ## Intent
 

@@ -33,7 +33,7 @@ test("shouldCreateOneAbsoluteLinkForEachSkillAndCommandWhenInstallRuns", () => {
   const target = readlinkSync(join(dest, "skills/oc-plan"));
   assert.equal(target, join(root, "skills/oc-plan"));
   assert.ok(isAbsolute(target));
-  assert.equal(readlinkSync(join(dest, "commands/plan.md")), join(root, "commands/plan.md"));
+  assert.equal(readlinkSync(join(dest, "commands/oc-plan.md")), join(root, "commands/oc-plan.md"));
   assert.match(result.stdout, /"instructions": \["\.ai\/standards\/\*\.md"\]/);
 });
 
@@ -50,11 +50,11 @@ test("shouldChangeNothingWhenInstallRunsTwice", () => {
 test("shouldStopAndCreateNoLinkWhenATargetIsARegularFile", () => {
   const { dest, run } = setup();
   mkdirSync(join(dest, "commands"), { recursive: true });
-  writeFileSync(join(dest, "commands/plan.md"), "mine");
+  writeFileSync(join(dest, "commands/oc-plan.md"), "mine");
   const result = run("install");
   assert.notEqual(result.status, 0);
-  assert.match(result.stderr, /commands\/plan\.md/);
-  assert.equal(readFileSync(join(dest, "commands/plan.md"), "utf8"), "mine");
+  assert.match(result.stderr, /commands\/oc-plan\.md/);
+  assert.equal(readFileSync(join(dest, "commands/oc-plan.md"), "utf8"), "mine");
   assert.deepEqual(links(dest), []);
 });
 
@@ -93,10 +93,10 @@ test("shouldPassCheckAfterInstallAndFailWhenALinkIsMissingOrBroken", () => {
   run("install");
   assert.equal(run("check").status, 0);
 
-  rmSync(join(dest, "commands/plan.md"));
+  rmSync(join(dest, "commands/oc-plan.md"));
   const missing = run("check");
   assert.equal(missing.status, 1);
-  assert.match(missing.stdout, /missing: .*commands\/plan\.md/);
+  assert.match(missing.stdout, /missing: .*commands\/oc-plan\.md/);
 
   rmSync(join(dest, "skills/oc-plan"));
   symlinkSync(join(root, "skills/oc-gone"), join(dest, "skills/oc-plan"));

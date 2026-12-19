@@ -7,7 +7,7 @@ license: MIT
 
 # Mission-based Teaching
 
-Example: `/teach learn to explain event sourcing`.
+Example: `/oc-teach learn to explain event sourcing`.
 
 ## Intent
 

@@ -29,14 +29,14 @@ A harness for OpenCode 2: skills, commands, and the rules of a repository delive
 
 | Command | Skill | Use it to |
 | --- | --- | --- |
-| `/ask [situation]` | `oc-ask` | See what each skill does, or get a recommendation for a situation |
-| `/teach <mission>` | `oc-teach` | Learn one topic with lessons, practice and learning records in `.ai/learning/<topic>/` |
-| `/plan <change>` | `oc-plan` | Get a short plan with steps and checks in `.ai/plans/` |
-| `/show-me [point]` | `oc-show-me` | See the current topic as a small inline visual |
-| `/wait-what [point]` | `oc-wait-what` | Get a confusing answer explained again in plain language |
-| `/learn <correction>` | `oc-learn` | Record one correction as one rule line in `.ai/standards/`. With no text, list the rules |
-| `/lite <change>` | `oc-lite` | Do a small change in six phases, with a review of the plan and a review of the diff |
-| `/brainstorm <idea>` | `oc-brainstorm` | Have subagents challenge an idea from several lenses, and get a concept brief in `.ai/briefs/` |
+| `/oc-ask [situation]` | `oc-ask` | See what each skill does, or get a recommendation for a situation |
+| `/oc-teach <mission>` | `oc-teach` | Learn one topic with lessons, practice and learning records in `.ai/learning/<topic>/` |
+| `/oc-plan <change>` | `oc-plan` | Get a short plan with steps and checks in `.ai/plans/` |
+| `/oc-show-me [point]` | `oc-show-me` | See the current topic as a small inline visual |
+| `/oc-wait-what [point]` | `oc-wait-what` | Get a confusing answer explained again in plain language |
+| `/oc-learn <correction>` | `oc-learn` | Record one correction as one rule line in `.ai/standards/`. With no text, list the rules |
+| `/oc-lite <change>` | `oc-lite` | Do a small change in six phases, with a review of the plan and a review of the diff |
+| `/oc-brainstorm <idea>` | `oc-brainstorm` | Have subagents challenge an idea from several lenses, and get a concept brief in `.ai/briefs/` |
 | `/oc-review [scope]` | `oc-review` | Get the defects of a change. The name has a prefix because `/review` is a command of OpenCode |
 
 ## Rules of a repository
@@ -45,15 +45,15 @@ The `instructions` entry makes OpenCode deliver each file of `.ai/standards/` of
 
 A new rule file loads only after a configuration change. Start OpenCode again after you add one.
 
-`/learn <correction>` writes one rule line and shows it with `git status --short`. It does not stage and does not commit: you keep, edit or discard the line. No code stops a model from an edit of a rule file, so read the shown line.
+`/oc-learn <correction>` writes one rule line and shows it with `git status --short`. It does not stage and does not commit: you keep, edit or discard the line. No code stops a model from an edit of a rule file, so read the shown line.
 
 ## Subagents and models
 
-`/lite` and `/brainstorm` start the subagents `review` and `lens`. They can read, search and load a skill. They have no edit tool and no shell, and the `read` tool refuses `.env` files. The `grep` tool can still print lines of a `.env` file when a search names that file. These are permission entries of OpenCode, not a sandbox.
+`/oc-lite` and `/oc-brainstorm` start the subagents `review` and `lens`. They can read, search and load a skill. They have no edit tool and no shell, and the `read` tool refuses `.env` files. The `grep` tool can still print lines of a `.env` file when a search names that file. These are permission entries of OpenCode, not a sandbox.
 
 A subagent with no model in `opencode.json` uses the model of the main session. One brainstorm starts four to seven `lens` subagents, so give `lens` a low-cost model.
 
-`/lite` does its execution phase in the main session. Say "run the execution in `general`" in that phase to give the work to a `general` subagent.
+`/oc-lite` does its execution phase in the main session. Say "run the execution in `general`" in that phase to give the work to a `general` subagent.
 
 A subagent that fails or returns no text is reported as "not run". The skill then stops and asks you.
 

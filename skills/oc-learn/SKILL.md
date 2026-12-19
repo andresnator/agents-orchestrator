@@ -1,13 +1,13 @@
 ---
 name: oc-learn
-description: "Write one correction as one rule line in the .ai/standards/ folder of the repository. Use when the user gives /learn with a correction, a rule or a standard."
+description: "Write one correction as one rule line in the .ai/standards/ folder of the repository. Use when the user gives /oc-learn with a correction, a rule or a standard."
 disable-model-invocation: true
 license: MIT
 ---
 
 # Learn
 
-Example: `/learn tests go in tests/, not beside the source`.
+Example: `/oc-learn tests go in tests/, not beside the source`.
 
 ## Intent
 
