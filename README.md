@@ -34,6 +34,7 @@ A harness for OpenCode 2: skills, commands, and the rules of a repository delive
 | `/oc-plan <change>` | `oc-plan` | Get a short plan with steps and checks in `.ai/plans/` |
 | `/oc-show-me [point]` | `oc-show-me` | See the current topic as a small inline visual |
 | `/oc-wait-what [point]` | `oc-wait-what` | Get a confusing answer explained again in plain language |
+| `/oc-pr [comparison]` | `oc-pr` | Get a pull request body with the reason, the observed evidence and the merge risk |
 | `/oc-learn <correction>` | `oc-learn` | Record one correction as one rule line in `.ai/standards/`. With no text, list the rules |
 | `/oc-lite <change>` | `oc-lite` | Do a small change in six phases, with a review of the plan and a review of the diff |
 | `/oc-brainstorm <idea>` | `oc-brainstorm` | Have subagents challenge an idea from several lenses, and get a concept brief in `.ai/briefs/` |
