@@ -8,8 +8,8 @@
 
 ## Evidence
 
-- **Checks:** <Each observed command and its result. A before result only when it was observed.>
-- **Limitations:** <Checks that failed, did not run or were only reported; inferences; behavior not established.>
+- **Checks:** <Each observed command, its result and the short commit hash. A before result only when it was observed.>
+- **Limitations:** <Checks that did not run, were unavailable or were only reported; inferences; files not read in full; behavior not established.>
 
 ## Merge Danger
 

@@ -42,4 +42,4 @@ When the point is how a known structure changed, draw `+` and `-` lines over tha
 +  queueReceipt
 ```
 
-Identify omissions when they would hide ownership, order or side effects. Use plain text if Mermaid is unsupported. Mermaid is permitted here because a pull request page can render it; `oc-show-me` answers in a terminal and does not permit it. Never open a browser, render HTML or manufacture screenshots to build a visual.
+Identify omissions when they would hide ownership, order or side effects. Use plain text if Mermaid is unsupported.
