@@ -25,6 +25,10 @@ Some skills of this harness adapt or consult the work of other authors. The auth
 
 `oc-plan` has guidance consulted from `pi/core/skills/intent-driven-development/SKILL.md` in [affaan-m/ECC](https://github.com/affaan-m/ECC) at revision `76aaa77df6adc5b889e689007bf99b9a4f74af34`, licensed MIT, Copyright (c) 2026 Affaan Mustafa. The wording is new; no source text is redistributed.
 
+## Review levels (consulted)
+
+The confidence level of `oc-pr` has guidance consulted from "Ship / Show / Ask" by Rouan Wilsenach (martinfowler.com) and from public reports on risk-based review by Vercel and Customer.io: three levels, a level set by the domain of the change and not by its size, and the highest risk wins. The wording is new; no source text is redistributed.
+
 ## Elephant-Goldfish Model (consulted)
 
 `oc-plan` has guidance consulted from `skills/egm-lite/SKILL.md` in the [Elephant-Goldfish Model](https://github.com/google/elephant-goldfish-model) at revision `9e9b7175c6f0ec0eaa4650d87530375bd3d6aba8`, licensed Apache-2.0, Copyright 2026 Google LLC: each plan step is a task item, and each hypothesis has the check that settles it. `oc-lite` takes from the same file the phases of a small change and the plan reader that has no conversation. `oc-brainstorm` takes from `skills/egm-brainstorm/SKILL.md`, at the same revision, the lens list, the hypothesis that the user confirms before a subagent starts, and the sections of the brief. The wording is new; no source text is redistributed. The Apache-2.0 terms are in [licenses/Apache-2.0.txt](licenses/Apache-2.0.txt).

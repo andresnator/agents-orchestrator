@@ -16,3 +16,5 @@
 **Door:** <One-way or two-way; reversal mechanism and constraints.>
 
 **Blast Radius:** <Affected components, consumers/data, likely impact and unknowns.>
+
+**Confidence:** <High, Medium or Low; the advice of that level; one sentence that names the condition.>
