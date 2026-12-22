@@ -1,10 +1,10 @@
 # Third-party notices
 
-Some skills of this harness adapt or consult the work of other authors. The author moved these skills from `pi-orchestraitor`, where the adaptation was made. An adaptation does not imply endorsement by the original author.
+Some skills of this harness adapt or consult the work of other authors. The author moved these skills from `pi-orchestraitor`, where the adaptation was made. The exception is `oc-retro`: it comes from the tag `pre-rebuild` of this repository. An adaptation does not imply endorsement by the original author.
 
 ## Matt Pocock, skills
 
-`oc-teach`, `oc-wait-what`, `oc-ask` and `oc-pr` adapt skills from [mattpocock/skills](https://github.com/mattpocock/skills), licensed MIT, **Copyright (c) 2026 Matt Pocock**. The full notice is in [licenses/mattpocock-MIT.txt](licenses/mattpocock-MIT.txt).
+`oc-teach`, `oc-wait-what`, `oc-ask`, `oc-pr` and `oc-retro` adapt skills from [mattpocock/skills](https://github.com/mattpocock/skills), licensed MIT, **Copyright (c) 2026 Matt Pocock**. The full notice is in [licenses/mattpocock-MIT.txt](licenses/mattpocock-MIT.txt).
 
 | Skill | Upstream file | Revision |
 | --- | --- | --- |
@@ -12,10 +12,15 @@ Some skills of this harness adapt or consult the work of other authors. The auth
 | `oc-wait-what` | The `wait-what` skill of the collection | `49dd158d1076134a641b33efb035946536778336` |
 | `oc-ask` | `skills/engineering/ask-matt/SKILL.md` | `49dd158d1076134a641b33efb035946536778336` |
 | `oc-pr` | `skills/engineering/pr/SKILL.md` | `6fd947921b935b7e1e69293a200400f0fdd5c15f` |
+| `oc-retro` | `skills/engineering/retro/SKILL.md` | `5863806dd4e15c63174bee4e7515a4256792ecfa` |
 
 ## HumanLayer, show-me
 
 `oc-show-me` adapts `plugins/show-me/skills/show-me/SKILL.md` from [humanlayer/skills](https://github.com/humanlayer/skills) at revision `653b6411c1f70c275a18e37673b042ff99f67ceb`, by Dex Horthy, licensed MIT, **Copyright (c) 2026 HumanLayer**. The full notice is in [licenses/humanlayer-MIT.txt](licenses/humanlayer-MIT.txt). The skill answers inline only; the HTML artifact and its browser launch are not included. The visual menu of `oc-pr`, in `skills/oc-pr/references/visuals.md`, derives from the same file at revision `ca7c8088db69e315a8b2deea43820270457f8f3c`.
+
+## Siqi Chen, Humanizer
+
+`oc-humanize` adapts `SKILL.md` from [blader/humanizer](https://github.com/blader/humanizer) 3.1.0 at revision `8c307f367c91bd974002f10f2be2965d642c13df`, by Siqi Chen, licensed MIT, **Copyright (c) 2025 Siqi Chen**. The full notice is in [licenses/blader-humanizer-MIT.txt](licenses/blader-humanizer-MIT.txt). The skill runs only on an explicit request, reports each supported claim that it cut, and adds no opinion. The text is shorter: the 26 patterns keep their numbers, and examples remain only for §1 to §5 and §26.
 
 ## Jane Street, socratic-tutor (consulted)
 

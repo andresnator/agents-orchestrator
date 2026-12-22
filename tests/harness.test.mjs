@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const USER_ONLY = ["oc-ask", "oc-learn", "oc-teach", "oc-lite", "oc-brainstorm", "oc-show-me", "oc-wait-what"];
+const USER_ONLY = ["oc-ask", "oc-learn", "oc-teach", "oc-lite", "oc-brainstorm", "oc-show-me", "oc-wait-what", "oc-retro"];
 const ALLOWED_ACTIONS = ["read", "glob", "grep", "skill"];
 
 const markdown = (dir) => list(dir).filter((name) => name.endsWith(".md"));
