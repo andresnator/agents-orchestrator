@@ -35,7 +35,9 @@ A harness for OpenCode 2: skills, commands, and the rules of a repository delive
 | `/oc-show-me [point]` | `oc-show-me` | See the current topic as a small inline visual |
 | `/oc-wait-what [point]` | `oc-wait-what` | Get a confusing answer explained again in plain language |
 | `/oc-pr [comparison]` | `oc-pr` | Get a pull request body with the reason, the observed evidence and the merge risk |
+| `/oc-humanize <text or file>` | `oc-humanize` | Remove AI-writing patterns from a text, with no new facts and a list of the claims that it cut |
 | `/oc-learn <correction>` | `oc-learn` | Record one correction as one rule line in `.ai/standards/`. With no text, list the rules |
+| `/oc-retro [session id]` | `oc-retro` | Review a session and its subagents, and get ranked proposals for the harness, with evidence, in `.ai/retro/` |
 | `/oc-lite <change>` | `oc-lite` | Do a small change in six phases, with a review of the plan and a review of the diff |
 | `/oc-brainstorm <idea>` | `oc-brainstorm` | Have subagents challenge an idea from several lenses, and get a concept brief in `.ai/briefs/` |
 | `/oc-review [scope]` | `oc-review` | Get the defects of a change. The name has a prefix because `/review` is a command of OpenCode |
