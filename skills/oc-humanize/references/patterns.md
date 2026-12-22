@@ -71,7 +71,7 @@ Several sentences in a row start with the same subject, often *she* or *he*. Mer
 
 ### 8. Dashes as the universal connector
 
-The final rewrite must not contain em dashes (—) or en dashes (–), including spaced dashes and double hyphens (` -- `) used as dashes, unless the writer's sample uses them; then match the sample's rate. Replace each with a period, comma, colon, or parentheses, or rewrite the sentence. Leave dashes and hyphens alone inside quotations, titles, proper names, code, commands, paths, and URLs. Editors and journalists use dashes too, so one dash is *weak alone*; a text full of them is not.
+The final rewrite must not contain em dashes (—) or en dashes (–), including spaced dashes and double hyphens (` -- `) used as dashes, unless the writer's sample uses them; then match the sample's rate. Replace each with a period, comma, colon, or parentheses, or rewrite the sentence. Leave dashes and hyphens alone inside quotations, titles, proper names, code, commands, paths, and URLs. Keep an en dash in a range (`10–20`, `2019–2023`), and a dash that the language of the text requires, such as the Spanish dialogue dash (`—No lo sé —dijo Ana.`). Editors and journalists use dashes too, so one dash is *weak alone*; a text full of them is not.
 
 ### 9. Stacked qualifiers
 
