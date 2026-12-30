@@ -20,6 +20,7 @@ license: MIT
 - Create the destination directory if missing and check the destination before writing. On a collision, ask whether to update the plan or choose a new name.
 - Write each step as a task item (`- [ ]`), small and verifiable, so the executor can mark it done. Name files or skills only when they help the executor.
 - Write in English.
+- After you save the plan, name `/oc-lenses <plan path>` as an optional review, and do not start it. When `oc-lite` loaded this skill, do not name it: that flow has its own plan review.
 
 ## Self-check
 

@@ -40,6 +40,8 @@ A harness for OpenCode 2: skills, commands, and the rules of a repository delive
 | `/oc-retro [session id]` | `oc-retro` | Review a session and its subagents, and get ranked proposals for the harness, with evidence, in `.ai/retro/` |
 | `/oc-lite <change>` | `oc-lite` | Do a small change in six phases, with a review of the plan and a review of the diff |
 | `/oc-brainstorm <idea>` | `oc-brainstorm` | Have subagents challenge an idea from several lenses, and get a concept brief in `.ai/briefs/` |
+| `/oc-lenses <file>` | `oc-lenses` | Have subagents with no conversation review a plan or another document, in a simple or a deep size. It changes no file |
+| `/oc-daily` | `oc-daily` | Get a standup note in Spanish from the sessions and pull requests of your last day of work |
 | `/oc-review [scope]` | `oc-review` | Get the defects of a change. The name has a prefix because `/review` is a command of OpenCode |
 
 ## Rules of a repository
@@ -52,13 +54,29 @@ A new rule file loads only after a configuration change. Start OpenCode again af
 
 ## Subagents and models
 
-`/oc-lite` and `/oc-brainstorm` start the subagents `review` and `lens`. They can read, search and load a skill. They have no edit tool and no shell, and the `read` tool refuses `.env` files. The `grep` tool can still print lines of a `.env` file when a search names that file. These are permission entries of OpenCode, not a sandbox.
+`/oc-lite`, `/oc-brainstorm` and `/oc-lenses` start the subagents `review` and `lens`. They can read, search and load a skill. They have no edit tool and no shell, and the `read` tool refuses `.env` files. The `grep` tool can still print lines of a `.env` file when a search names that file. These are permission entries of OpenCode, not a sandbox.
 
 A subagent with no model in `opencode.json` uses the model of the main session. One brainstorm starts four to seven `lens` subagents, so give `lens` a low-cost model.
 
 `/oc-lite` does its execution phase in the main session. Say "run the execution in `general`" in that phase to give the work to a `general` subagent.
 
 A subagent that fails or returns no text is reported as "not run". The skill then stops and asks you.
+
+## Daily note
+
+`/oc-daily` needs Node.js 24 or later. It covers your last day before today with a request of yours, in the last 14 days. You fill in "Qué voy a hacer" and "Bloqueos".
+
+| Source | When it is read |
+| --- | --- |
+| OpenCode, Claude Code, Pi | When the program has session data on this computer |
+| GitHub, GitLab | When `gh` or `glab` is installed. Merge requests count as pull requests |
+
+The line "Fuentes:" names each source and what it gave. "No se pudo leer" is a failure, not a quiet day. A program that is not installed is not in the line.
+
+- The text of your sessions goes to the model of the current session, also when a different provider wrote it. Code hides known formats of secrets first, and it cannot know every format.
+- The note has no output and no arguments of tools. It writes no file.
+- A day with only pull requests does not count as a day of work.
+- A long day is cut, so the model can miss small tasks. Check the note before you use it.
 
 ## Things to know
 

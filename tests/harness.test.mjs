@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const USER_ONLY = ["oc-ask", "oc-learn", "oc-teach", "oc-lite", "oc-brainstorm", "oc-show-me", "oc-wait-what", "oc-retro"];
+const USER_ONLY = ["oc-ask", "oc-learn", "oc-teach", "oc-lite", "oc-brainstorm", "oc-show-me", "oc-wait-what", "oc-retro", "oc-lenses", "oc-daily"];
 const ALLOWED_ACTIONS = ["read", "glob", "grep", "skill"];
 
 const markdown = (dir) => list(dir).filter((name) => name.endsWith(".md"));
@@ -72,6 +72,28 @@ for (const file of markdown("agents")) {
     assert.deepEqual([...new Set(allowed)].sort(), [...ALLOWED_ACTIONS].sort());
   });
 }
+
+for (const name of skills) {
+  test(`skill ${name} links only to files and headings that exist`, () => {
+    const folder = join(root, "skills", name);
+    for (const [, target] of read(`skills/${name}/SKILL.md`).matchAll(/\]\((?!https?:)([^)\s]+)\)/g)) {
+      const [path, heading] = target.split("#");
+      const file = path ? join(folder, path) : join(folder, "SKILL.md");
+      assert.ok(existsSync(file), target);
+      if (!heading) continue;
+      const headings = [...readFileSync(file, "utf8").matchAll(/^#+ (.+)$/gm)].map((match) => match[1].toLowerCase().replace(/[^\p{L}\d _-]/gu, "").replaceAll(" ", "-"));
+      assert.ok(headings.includes(heading), target);
+    }
+  });
+}
+
+test("only oc-lenses holds the lens table, the cold-read brief and the counting rule", () => {
+  const holders = (text) => skills.filter((name) => readdirSync(join(root, "skills", name), { recursive: true })
+    .some((file) => file.endsWith(".md") && read(`skills/${name}/${file}`).includes(text)));
+  assert.deepEqual(holders("| Need and reuse |"), ["oc-lenses"]);
+  assert.deepEqual(holders("# Cold-Read Review"), ["oc-lenses"]);
+  assert.deepEqual(holders('state="completed"'), ["oc-lenses"]);
+});
 
 test("the harness has skills", () => {
   assert.ok(skills.length > 0);
