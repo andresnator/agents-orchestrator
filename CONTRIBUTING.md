@@ -32,7 +32,7 @@ Name each skill `oc-<short-name>`, in kebab-case, identical to its folder. Each 
 2. **Header, always first.** A section `## Intent` with four labels: `Goal`, `Limits`, `Fails if` and `Done means`.
 3. **Optional labels.** `Reads`, `Never reads`, `Persona`, `Scenarios` and `Quality needs`. Write one only when it changes what the model does.
 4. **Method, after the header.** It holds only what a model cannot infer. Use numbered steps for the main path. A rule can have its reason in one short sentence. Use an exact format only when the order is important, when a program reads the output, or when each run must give the same result.
-5. **Size.** The ideal is less than 100 lines. A skill with 100 to 199 lines needs a one-line reason in the pull request. 200 lines or more is not permitted. Longer text goes to `references/`. Templates go to `assets/`.
+5. **Size.** The ideal is less than 100 lines. A skill with 100 to 199 lines needs a one-line reason in the pull request. 200 lines or more is not permitted. Longer text goes to `references/`. Templates go to `assets/`. Programs go to `scripts/`.
 6. **One place for each rule.** Do not repeat a rule in the header and in the method.
 7. **Pauses.** A skill asks the user only before an action that cannot be undone. Exception: when a stop after each phase is the function of the skill, the `Goal` says so.
 8. **Very short skills.** This is an exception to rule 2. A skill with less than 30 lines needs only `Goal`, `Limits` and the method.

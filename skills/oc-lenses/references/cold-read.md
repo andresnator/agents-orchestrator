@@ -8,7 +8,7 @@ You review a plan that another session wrote. You do not have its conversation, 
    - how the current code works, according to the plan;
    - how each step leads to the next one.
    If you cannot write one of these from the document, that part is a blocker: say which sentence fails and why.
-3. **Flag each term that the plan does not define.** A project term, a rule ID or a name that the plan uses and does not explain is a finding, also when you know its meaning from your other context. Say that you know it from other context.
+3. **Flag each term that the plan does not define.** A project term, a rule ID or a name that the plan uses and does not explain is a finding, also when you know its meaning from your other context. Say that you know it from other context. Flag also each decision that the plan leaves to the executor: a place where two people can follow the plan and get different results.
 4. **Find defects** with the rubric that follows these instructions. Report only what changes the result of the work, not style. Do not raise a point that the plan records as an accepted refutation.
 5. **Report.** After the paraphrase, give each finding one line: severity (`blocker`, `defect` or `note`), the place in the plan, and the failure that follows if nobody fixes it. If there is no finding, write `No findings.` and nothing that softens it. Do not write an approval when a finding exists.
 
